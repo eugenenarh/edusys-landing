@@ -15,7 +15,26 @@
     .preview{margin:0;min-width:0}.mock{border:1px solid #9bc5b5;background:#f1f8f4;color:var(--ink);border-radius:1.2rem;box-shadow:0 1.6rem 4rem #051e1a88;overflow:hidden;display:grid;grid-template-rows:auto 1fr}.mock-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:white;border-bottom:1px solid #d7e8dd;font-weight:720;font-size:.88rem;gap:.5rem}.mock-head span{font-weight:650;color:#4d655b}.mock-body{display:grid;grid-template-columns:8.6rem 1fr;min-height:18.5rem}.mock-side{background:#e1f1e9;border-right:1px solid #d1e6dc;display:flex;flex-direction:column;gap:.6rem;padding:1.05rem .65rem;color:#34554a;font-size:.86rem}.mock-side b{background:#c9e8d9;padding:.3rem .4rem;border-radius:.4rem}.mock-side span{padding:0 .4rem}.mock-main{min-width:0;padding:.95rem}.mock-kicker{font-size:.78rem;letter-spacing:.05em;color:#306956;font-weight:740;text-transform:uppercase}.mock-title{font-size:1.3rem;letter-spacing:-.025em;margin:.16rem 0 .72rem;line-height:1.25}.mock-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.mock-stat,.mock-list{background:#fff;border:1px solid #d9e8df;border-radius:.58rem;padding:.64rem}.mock-stat small{display:block;color:#47645b;font-size:.78rem}.mock-stat b{font-size:1.5rem;line-height:1.15;letter-spacing:-.05em}.mock-list{margin-top:.6rem;padding:.68rem .7rem;font-size:.85rem}.mock-list>div{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid #dbe8e1;margin-top:.42rem;padding-top:.42rem}.pill{display:inline-block;padding:.13rem .46rem;background:#e0f6e9;color:#185d47;border-radius:.35rem;font-size:.75rem;font-weight:740;white-space:nowrap}.preview figcaption{color:#c1ded2;margin:.55rem 0 0;text-align:right;font-size:.875rem}
     .section{padding:clamp(3rem,7vw,5.8rem) 0}.section .label{color:#09654f;margin-bottom:.55rem}.intro{color:var(--muted);max-width:42rem;margin:.95rem 0 0}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:1.9rem}.feature{padding:1.35rem;border:1px solid var(--line);border-radius:.8rem;background:#fff}.feature h3{margin:.85rem 0 .55rem}.feature p{color:var(--muted)}.badge{display:grid;place-items:center;width:2.55rem;height:2.55rem;border-radius:.6rem;background:#e2f4ea;color:#0b5b49;font-weight:800;font-size:1rem}.badge i{display:block;border:2px solid currentColor;width:.85rem;height:1.05rem;border-radius:.15rem}.badge.round i{width:.92rem;height:.92rem;border-radius:50%}.badge.group i{width:1rem;height:.72rem;border-radius:.35rem .35rem .14rem .14rem}
     .workflow{background:var(--paper);border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(1.6rem,6vw,5.3rem);align-items:start}.workflow h2{max-width:13ch}.flow{margin:0;list-style:none;padding:0;border:1px solid var(--line);border-radius:.85rem;background:#fff}.flow li{padding:1.08rem 1.35rem;display:grid;grid-template-columns:auto 1fr;gap:.82rem}.flow li+li{border-top:1px solid var(--line)}.flow h3{font-size:1.1rem;margin:.08rem 0 .22rem}.flow p{color:var(--muted)}.tick{width:.68rem;height:.68rem;margin-top:.33rem;border-radius:50%;border:2px solid #238366;display:block}
-    .setup h2{max-width:none}.setup .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.6rem}.setup .note{margin-top:.55rem;color:var(--muted);font-size:.875rem}.setup .button{white-space:nowrap}.footer{border-top:1px solid var(--line);background:var(--paper);padding:1.4rem 0}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+    .setup h2{max-width:none}.setup .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.6rem}.setup .button{white-space:nowrap}.footer{border-top:1px solid var(--line);background:var(--paper);padding:1.4rem 0}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+    button{font-family:inherit;cursor:pointer}button.secondary{background:transparent}button.secondary:hover{background:#194939}button:disabled{cursor:wait;opacity:.65}
+    button:focus-visible,.quote-form input:focus-visible,.quote-form textarea:focus-visible{outline:3px solid #23a181;outline-offset:3px}
+    .quote-dialog{width:min(35rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:clamp(1rem,4vw,2rem);border:1px solid var(--line);border-radius:1rem;background:var(--light);color:var(--ink);box-shadow:0 1.6rem 4rem #051e1a55}
+    .quote-dialog::backdrop{background:#092b25b8}
+    .quote-header{display:flex;align-items:start;justify-content:space-between;gap:1rem}
+    .quote-header h2{font-size:clamp(1.8rem,5vw,2.45rem)}
+    .quote-close{padding:.32rem .6rem;border:1px solid var(--line);border-radius:.42rem;background:var(--paper);color:var(--ink);font-size:.875rem;font-weight:700}
+    .quote-description{margin:.5rem 0 1.1rem;color:var(--muted)}
+    .quote-form,.quote-fields{display:grid;gap:.85rem}
+    .quote-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quote-form label{display:grid;gap:.3rem;font-size:.9rem;font-weight:680}
+    .quote-optional{color:var(--muted);font-weight:500}
+    .quote-form input,.quote-form textarea{width:100%;min-height:2.65rem;padding:.55rem .65rem;border:1px solid #9bb7ab;border-radius:.45rem;background:#fff;color:var(--ink);font:inherit;font-size:1rem;font-weight:400}
+    .quote-form textarea{min-height:5rem;resize:vertical}
+    .quote-form .button{justify-self:start}
+    .quote-status{font-size:.9rem;color:var(--green)}
+    .quote-status:not(:empty){margin-top:.75rem}
+    .quote-status[data-error]{color:#982c28}
+    @media(max-width:480px){.quote-fields{grid-template-columns:1fr}}
     @media(max-width:830px){.hero-grid,.split{grid-template-columns:1fr}.hero h1{max-width:15ch}.preview{max-width:40rem}.features{grid-template-columns:1fr}.feature{min-height:0}.setup .wrap{align-items:start;flex-direction:column}.setup .button{white-space:normal}}
     @media(max-width:470px){.wrap{width:calc(100% - 1.5rem)}.top .wrap{min-height:4rem}.top nav .workflow-nav{display:none}.top nav{gap:.8rem;font-size:.87rem}.mock-body{grid-template-columns:1fr;min-height:auto}.mock-side{display:none}.mock-head{align-items:start}.mock-main{padding:.72rem}.mock-list>div{flex-wrap:wrap}.footer .wrap{align-items:start;flex-direction:column}}
   </style>
@@ -44,7 +63,7 @@
           <p class="lede">Manage admissions, attendance and fees alongside timetables, assignments and NaCCA-style lesson notes. Give teachers, students and parents access to the records they need.</p>
           <div class="actions">
             <a class="button primary" href="#features">Explore EDUSYS</a>
-            <a class="button secondary" href="#setup">Set up EDUSYS</a>
+            <button type="button" class="button secondary" data-quote-open aria-haspopup="dialog">Get a quote</button>
           </div>
         </div>
         <figure class="preview">
@@ -86,10 +105,77 @@
       </div>
     </section>
     <section class="section setup" id="setup" aria-labelledby="setup-heading">
-      <div class="wrap"><div><p class="label">Set up EDUSYS</p><h2 id="setup-heading">Run EDUSYS at your school</h2><p class="intro">EDUSYS 1.2.0 is available as a Docker-based installation. The GitHub release links to the source and setup guide.</p><p class="note">Access to the ES-COMMS GitHub repository is required.</p></div>
-      <a class="button paper-button" href="https://github.com/eugenenarh/escomms/releases/tag/edusys-v1.2.0" target="_blank" rel="noopener noreferrer">View release and setup</a></div>
+      <div class="wrap"><div><h2 id="setup-heading">Run EDUSYS at your school</h2><p class="intro">Tell us a little about your school and what you need for a tailored quote.</p></div>
+      <button type="button" class="button paper-button" data-quote-open aria-haspopup="dialog">Get a quote</button></div>
     </section>
   </main>
+  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title" aria-describedby="quote-description">
+    <div class="quote-header">
+      <h2 id="quote-title">Get a quote</h2>
+      <button type="button" class="quote-close" id="quote-close">Close</button>
+    </div>
+    <p class="quote-description" id="quote-description">Share your school details and we’ll follow up by email.</p>
+    <form class="quote-form" id="quote-form" method="post" action="https://formsubmit.co/ajax/6d047557b0bff687b36a55ed76fe6c99">
+      <input type="hidden" name="_subject" value="New EDUSYS quote request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+      <div class="quote-fields">
+        <label>School name<input name="School" autocomplete="organization" maxlength="160" required autofocus></label>
+        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label><span>Number of students <span class="quote-optional">(optional)</span></span><input type="number" name="Students" min="1" step="1" inputmode="numeric"></label>
+      </div>
+      <label><span>What does your school need? <span class="quote-optional">(optional)</span></span><textarea name="message" rows="3" maxlength="1500"></textarea></label>
+      <button type="submit" class="button paper-button">Send quote request</button>
+    </form>
+    <p class="quote-status" id="quote-status" role="status"></p>
+  </dialog>
   <footer class="footer"><div class="wrap"><a class="brand" href="#home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span><b>EDUSYS</b><small>by ES-COMMS</small></span></a><p>School management and classroom learning</p></div></footer>
+  <script>
+    const quoteDialog = document.querySelector('#quote-dialog');
+    const quoteForm = document.querySelector('#quote-form');
+    const quoteStatus = document.querySelector('#quote-status');
+    const quoteSubmit = quoteForm.querySelector('button[type="submit"]');
+
+    document.querySelectorAll('[data-quote-open]').forEach(button => {
+      button.addEventListener('click', () => quoteDialog.showModal());
+    });
+    document.querySelector('#quote-close').addEventListener('click', () => quoteDialog.close());
+    quoteDialog.addEventListener('close', () => {
+      if (!quoteSubmit.disabled) {
+        quoteStatus.textContent = '';
+      }
+    });
+
+    quoteForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (quoteSubmit.disabled) return;
+
+      quoteSubmit.disabled = true;
+      quoteStatus.removeAttribute('data-error');
+      quoteStatus.textContent = 'Sending your request…';
+
+      try {
+        const response = await fetch(quoteForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(quoteForm),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json();
+        if (!response.ok || String(result.success) !== 'true') {
+          throw new Error('Quote request failed');
+        }
+        quoteForm.reset();
+        quoteStatus.textContent = 'Thanks. Your quote request was sent.';
+      } catch {
+        quoteStatus.setAttribute('data-error', '');
+        quoteStatus.textContent = 'We couldn’t send your request. Your details are still here, so you can try again.';
+      } finally {
+        quoteSubmit.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
