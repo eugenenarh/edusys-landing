@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The EDUSYS technology stack includes React, TypeScript, Fastify, PostgreSQL, Nginx, and Docker Compose.">
+  <title>Technology stack | EDUSYS by ES-COMMS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quote.js" defer></script>
+</head>
+<body class="technology">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="EDUSYS home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>EDUSYS<small>by ES-COMMS</small></strong></a>
+      <nav aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="operations.html">Operations</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="technology.html" aria-current="page">Technology</a>
+      </nav>
+      <button class="button button-small button-outline" type="button" data-quote-open aria-haspopup="dialog">Get a quote</button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section class="technology-intro" aria-labelledby="technology-heading">
+      <p class="eyebrow">Technology stack</p>
+      <h1 id="technology-heading">How EDUSYS is built.</h1>
+      <p class="lead">A web interface for each school role, an API that handles school workflows, and a relational database to keep records connected.</p>
+    </section>
+
+    <section class="stack-section" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Application architecture</h2>
+      <ol class="stack-grid">
+        <li class="stack-card"><p class="stack-layer">Browser</p><h3>React &amp; TypeScript</h3><p>Staff dashboards and student and parent portals. Vite builds the frontend, with Tailwind CSS for styling.</p><div class="stack-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span></div></li>
+        <li class="stack-card"><p class="stack-layer">API</p><h3>Node.js &amp; Fastify</h3><p>The API handles operations such as enrolment, attendance, and fee recording. It checks the user’s school and permissions for protected actions.</p><div class="stack-tags"><span>Node.js</span><span>Fastify</span><span>Zod</span></div></li>
+        <li class="stack-card"><p class="stack-layer">Database</p><h3>PostgreSQL 16</h3><p>Stores linked records for students, guardians, classes, payments, and results, scoped to the relevant school.</p><div class="stack-tags"><span>PostgreSQL</span><span>SQL migrations</span></div></li>
+      </ol>
+    </section>
+
+    <section class="deployment-panel" aria-labelledby="deployment-heading">
+      <div><p class="eyebrow">Deployment</p><h2 id="deployment-heading">Docker Compose</h2></div>
+      <p>Compose runs the web server, API, and database as separate services. Nginx serves the compiled web app and forwards API requests. A persistent volume stores the PostgreSQL data between container restarts.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EDUSYS</strong> by ES-COMMS</p>
+      <button class="text-button" type="button" data-quote-open aria-haspopup="dialog">Get a quote <span aria-hidden="true">↗</span></button>
+    </div>
+  </footer>
+</body>
+</html>

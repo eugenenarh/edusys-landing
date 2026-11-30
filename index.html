@@ -3,179 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="EDUSYS by ES-COMMS brings school administration, classroom learning and school portals into one workspace.">
-  <title>EDUSYS by ES-COMMS | School management and learning</title>
-  <style>
-    :root{color-scheme:light;--ink:#102e28;--muted:#47645b;--green:#075446;--deep:#092b25;--mint:#d7f6e4;--paper:#f2f8f4;--line:#dbe8e0;--light:#fff;font-family:Inter,"Segoe UI",system-ui,sans-serif}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--light);font-size:1rem;line-height:1.65}a{color:inherit}a:focus-visible{outline:3px solid #23a181;outline-offset:4px}.wrap{width:min(72rem,calc(100% - 3rem));margin:auto}.skip{position:absolute;z-index:10;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.6rem 1rem;background:white;color:#092b25}.skip:focus{transform:none}
-    h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:760;line-height:1.13;letter-spacing:-.045em}h1{font-size:clamp(2.65rem,5.25vw,4.55rem);max-width:15ch;text-wrap:balance}h2{font-size:clamp(2rem,4vw,3.4rem);max-width:19ch}h3{font-size:1.36rem;line-height:1.2;letter-spacing:-.025em}.label{font-size:.875rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-    .brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;white-space:nowrap}.symbol{display:grid;gap:3px;align-content:center;width:2.2rem;height:2.2rem;border-radius:.6rem;background:#075446;padding:.48rem}.symbol i{display:block;height:3px;border-radius:4px;background:#c6f4d8}.symbol i:nth-child(2){width:74%}.symbol i:nth-child(3){width:53%}.brand b{font-size:1.14rem;letter-spacing:-.035em}.brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.1;font-weight:680}
-    .top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:4.4rem;gap:1rem}.top nav{display:flex;align-items:center;gap:clamp(.65rem,2.7vw,2.1rem);font-size:.94rem;font-weight:640}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
-    .hero{color:#fff;background:radial-gradient(ellipse at 76% 20%,#14634f 0%,transparent 50%),var(--deep);padding:clamp(2.8rem,6vw,5.8rem) 0;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(2rem,4vw,4.5rem);align-items:center}.hero .label{color:#aff1cb}.hero h1{margin:.8rem 0 1.05rem}.hero p.lede{font-size:1.125rem;color:#dbeee6;max-width:36rem}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.85rem;padding:.58rem 1.13rem;border-radius:.55rem;border:1px solid transparent;text-decoration:none;font-size:1rem;font-weight:720}.primary{background:#baf1cf;color:#10382b}.primary:hover{background:#d6fae2}.secondary{border-color:#6b9a8c;color:#fff}.secondary:hover{background:#194939}.paper-button{background:var(--green);color:#fff}.paper-button:hover{background:#063a31}
-    .preview{margin:0;min-width:0}.mock{border:1px solid #9bc5b5;background:#f1f8f4;color:var(--ink);border-radius:1.2rem;box-shadow:0 1.6rem 4rem #051e1a88;overflow:hidden;display:grid;grid-template-rows:auto 1fr}.mock-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:white;border-bottom:1px solid #d7e8dd;font-weight:720;font-size:.88rem;gap:.5rem}.mock-head span{font-weight:650;color:#4d655b}.mock-body{display:grid;grid-template-columns:8.6rem 1fr;min-height:18.5rem}.mock-side{background:#e1f1e9;border-right:1px solid #d1e6dc;display:flex;flex-direction:column;gap:.6rem;padding:1.05rem .65rem;color:#34554a;font-size:.86rem}.mock-side b{background:#c9e8d9;padding:.3rem .4rem;border-radius:.4rem}.mock-side span{padding:0 .4rem}.mock-main{min-width:0;padding:.95rem}.mock-kicker{font-size:.78rem;letter-spacing:.05em;color:#306956;font-weight:740;text-transform:uppercase}.mock-title{font-size:1.3rem;letter-spacing:-.025em;margin:.16rem 0 .72rem;line-height:1.25}.mock-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.mock-stat,.mock-list{background:#fff;border:1px solid #d9e8df;border-radius:.58rem;padding:.64rem}.mock-stat small{display:block;color:#47645b;font-size:.78rem}.mock-stat b{font-size:1.5rem;line-height:1.15;letter-spacing:-.05em}.mock-list{margin-top:.6rem;padding:.68rem .7rem;font-size:.85rem}.mock-list>div{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid #dbe8e1;margin-top:.42rem;padding-top:.42rem}.pill{display:inline-block;padding:.13rem .46rem;background:#e0f6e9;color:#185d47;border-radius:.35rem;font-size:.75rem;font-weight:740;white-space:nowrap}.preview figcaption{color:#c1ded2;margin:.55rem 0 0;text-align:right;font-size:.875rem}
-    .section{padding:clamp(3rem,7vw,5.8rem) 0}.section .label{color:#09654f;margin-bottom:.55rem}.intro{color:var(--muted);max-width:42rem;margin:.95rem 0 0}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:1.9rem}.feature{padding:1.35rem;border:1px solid var(--line);border-radius:.8rem;background:#fff}.feature h3{margin:.85rem 0 .55rem}.feature p{color:var(--muted)}.badge{display:grid;place-items:center;width:2.55rem;height:2.55rem;border-radius:.6rem;background:#e2f4ea;color:#0b5b49;font-weight:800;font-size:1rem}.badge i{display:block;border:2px solid currentColor;width:.85rem;height:1.05rem;border-radius:.15rem}.badge.round i{width:.92rem;height:.92rem;border-radius:50%}.badge.group i{width:1rem;height:.72rem;border-radius:.35rem .35rem .14rem .14rem}
-    .workflow{background:var(--paper);border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(1.6rem,6vw,5.3rem);align-items:start}.workflow h2{max-width:13ch}.flow{margin:0;list-style:none;padding:0;border:1px solid var(--line);border-radius:.85rem;background:#fff}.flow li{padding:1.08rem 1.35rem;display:grid;grid-template-columns:auto 1fr;gap:.82rem}.flow li+li{border-top:1px solid var(--line)}.flow h3{font-size:1.1rem;margin:.08rem 0 .22rem}.flow p{color:var(--muted)}.tick{width:.68rem;height:.68rem;margin-top:.33rem;border-radius:50%;border:2px solid #238366;display:block}
-    .setup h2{max-width:none}.setup .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.6rem}.setup .button{white-space:nowrap}.footer{border-top:1px solid var(--line);background:var(--paper);padding:1.4rem 0}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
-    button{font-family:inherit;cursor:pointer}button.secondary{background:transparent}button.secondary:hover{background:#194939}button:disabled{cursor:wait;opacity:.65}
-    button:focus-visible,.quote-form input:focus-visible,.quote-form textarea:focus-visible{outline:3px solid #23a181;outline-offset:3px}
-    .quote-dialog{width:min(35rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:clamp(1rem,4vw,2rem);border:1px solid var(--line);border-radius:1rem;background:var(--light);color:var(--ink);box-shadow:0 1.6rem 4rem #051e1a55}
-    .quote-dialog::backdrop{background:#092b25b8}
-    .quote-header{display:flex;align-items:start;justify-content:space-between;gap:1rem}
-    .quote-header h2{font-size:clamp(1.8rem,5vw,2.45rem)}
-    .quote-close{padding:.32rem .6rem;border:1px solid var(--line);border-radius:.42rem;background:var(--paper);color:var(--ink);font-size:.875rem;font-weight:700}
-    .quote-description{margin:.5rem 0 1.1rem;color:var(--muted)}
-    .quote-form,.quote-fields{display:grid;gap:.85rem}
-    .quote-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .quote-form label{display:grid;gap:.3rem;font-size:.9rem;font-weight:680}
-    .quote-optional{color:var(--muted);font-weight:500}
-    .quote-form input,.quote-form textarea{width:100%;min-height:2.65rem;padding:.55rem .65rem;border:1px solid #9bb7ab;border-radius:.45rem;background:#fff;color:var(--ink);font:inherit;font-size:1rem;font-weight:400}
-    .quote-form textarea{min-height:5rem;resize:vertical}
-    .quote-form .button{justify-self:start}
-    .quote-status{font-size:.9rem;color:var(--green)}
-    .quote-status:not(:empty){margin-top:.75rem}
-    .quote-status[data-error]{color:#982c28}
-    @media(max-width:480px){.quote-fields{grid-template-columns:1fr}}
-    @media(max-width:830px){.hero-grid,.split{grid-template-columns:1fr}.hero h1{max-width:15ch}.preview{max-width:40rem}.features{grid-template-columns:1fr}.feature{min-height:0}.setup .wrap{align-items:start;flex-direction:column}.setup .button{white-space:normal}}
-    @media(max-width:470px){.wrap{width:calc(100% - 1.5rem)}.top .wrap{min-height:4rem}.top nav .workflow-nav{display:none}.top nav{gap:.8rem;font-size:.87rem}.mock-body{grid-template-columns:1fr;min-height:auto}.mock-side{display:none}.mock-head{align-items:start}.mock-main{padding:.72rem}.mock-list>div{flex-wrap:wrap}.footer .wrap{align-items:start;flex-direction:column}}
-  </style>
+  <meta name="description" content="EDUSYS by ES-COMMS brings together school administration, classroom learning and family portals for Ghanaian schools.">
+  <title>EDUSYS by ES-COMMS | School management for Ghana</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quote.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#home" aria-label="EDUSYS home">
-        <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>EDUSYS</b><small>by ES-COMMS</small></span>
-      </a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="EDUSYS home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>EDUSYS<small>by ES-COMMS</small></strong></a>
       <nav aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a class="workflow-nav" href="#workflow">Lesson notes</a>
-        <a href="#setup">Get started</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="operations.html">Operations</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="technology.html">Technology</a>
       </nav>
+      <button class="button button-small button-outline" type="button" data-quote-open aria-haspopup="dialog">Get a quote</button>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-heading">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="label">School management and learning</p>
-          <h1 id="hero-heading">One workspace for the whole school</h1>
-          <p class="lede">Manage admissions, attendance and fees alongside timetables, assignments and NaCCA-style lesson notes. Give teachers, students and parents access to the records they need.</p>
-          <div class="actions">
-            <a class="button primary" href="#features">Explore EDUSYS</a>
-            <button type="button" class="button secondary" data-quote-open aria-haspopup="dialog">Get a quote</button>
-          </div>
-        </div>
-        <figure class="preview">
-          <div class="mock" aria-label="Illustrative school dashboard, showing attendance and lesson-note review" role="img">
-            <div class="mock-head" aria-hidden="true"><b>EDUSYS</b><span>School workspace</span></div>
-            <div class="mock-body" aria-hidden="true">
-              <div class="mock-side"><b>Overview</b><span>Admissions</span><span>Attendance</span><span>Lesson notes</span><span>Reports</span></div>
-              <div class="mock-main">
-                <p class="mock-kicker">School overview</p><strong class="mock-title">This school week</strong>
-                <div class="mock-stats"><div class="mock-stat"><small>Class registers</small><b>12</b></div><div class="mock-stat"><small>Lesson notes in review</small><b>4</b></div></div>
-                <div class="mock-list"><b>Lesson notes</b><div><span>Basic 4 English</span><span class="pill">Awaiting vetting</span></div><div><span>SHS 1 Science</span><span class="pill">Approved</span></div></div>
-              </div>
-            </div>
-          </div>
-          <figcaption>Illustrative workspace</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="section" id="features" aria-labelledby="feature-heading">
-      <div class="wrap">
-        <p class="label">What’s included</p>
-        <h2 id="feature-heading">From enrolment to end-of-term reports</h2>
-        <p class="intro">Each school has its own workspace. Staff can run daily operations, teachers can manage classwork, and families can see the information linked to their accounts.</p>
-        <div class="features">
-          <article class="feature"><span class="badge" aria-hidden="true"><i></i></span><h3>School administration</h3><p>Review applications, enrol learners, take attendance, manage fees and print receipts.</p></article>
-          <article class="feature"><span class="badge round" aria-hidden="true"><i></i></span><h3>Teaching and assessment</h3><p>Schedule lessons with conflict checks, publish homework, record marks and issue verifiable report cards.</p></article>
-          <article class="feature"><span class="badge group" aria-hidden="true"><i></i></span><h3>Student and parent portals</h3><p>Access timetables, classwork, attendance, fee statements and issued reports using a school account.</p></article>
+  <main id="main" class="container">
+    <section class="home-hero" aria-labelledby="home-heading">
+      <div class="home-intro">
+        <p class="eyebrow">School management for Ghana</p>
+        <h1 id="home-heading">Run the school.<br><em>Make time to teach.</em></h1>
+        <p class="lead">From the first application to the end-of-term report, EDUSYS gives administrators, teachers, and families a shared place to manage school life.</p>
+        <div class="actions">
+          <a class="button" href="operations.html">Explore EDUSYS <span aria-hidden="true">↗</span></a>
+          <button class="button button-outline" type="button" data-quote-open aria-haspopup="dialog">Get a quote</button>
         </div>
       </div>
+      <figure class="hero-image">
+        <img src="school-office.jpg" alt="Two Ghanaian school staff members reviewing a register beside a laptop" width="1536" height="1024" fetchpriority="high">
+      </figure>
     </section>
-    <section class="section workflow" id="workflow" aria-labelledby="workflow-heading">
-      <div class="wrap split">
-        <div><p class="label">Built for Ghanaian classrooms</p><h2 id="workflow-heading">NaCCA-style lesson notes</h2><p class="intro">Plan with strands, learning indicators and a three-phase lesson structure. Keep drafts, vetting and approval together in EDUSYS.</p></div>
-        <ol class="flow">
-          <li><span class="tick" aria-hidden="true"></span><div><h3>Start with a subject and level</h3><p>Pick a curriculum preset or enter your own lesson details.</p></div></li>
-          <li><span class="tick" aria-hidden="true"></span><div><h3>Bring back an editable draft</h3><p>Copy the prompt to ChatGPT using your own account. Paste the response into EDUSYS and review it before submitting.</p></div></li>
-          <li><span class="tick" aria-hidden="true"></span><div><h3>Vet, approve and print</h3><p>Send the lesson note for staff review, then print it or save it as a PDF.</p></div></li>
-        </ol>
+
+    <section class="home-directory" id="features" aria-labelledby="explore-heading">
+      <div class="section-heading">
+        <h2 id="explore-heading">Explore EDUSYS</h2>
       </div>
-    </section>
-    <section class="section setup" id="setup" aria-labelledby="setup-heading">
-      <div class="wrap"><div><h2 id="setup-heading">Run EDUSYS at your school</h2><p class="intro">Tell us a little about your school and what you need for a tailored quote.</p></div>
-      <button type="button" class="button paper-button" data-quote-open aria-haspopup="dialog">Get a quote</button></div>
+      <div class="directory-grid">
+        <a class="directory-card directory-operations" href="operations.html">
+          <span class="card-category">School operations</span>
+          <h3>Follow a student’s journey</h3>
+          <p>Applications, class registers, fees, and records for families.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="directory-card directory-teaching" id="workflow" href="teaching.html">
+          <span class="card-category">Teaching and learning</span>
+          <h3>From lesson draft to classroom</h3>
+          <p>NaCCA-style lesson notes, assignments, and classroom assessment.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="directory-card directory-technology" href="technology.html">
+          <span class="card-category">Technology</span>
+          <h3>See what powers the system</h3>
+          <p>The app, the database, and what a Docker deployment looks like.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   </main>
-  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title" aria-describedby="quote-description">
-    <div class="quote-header">
-      <h2 id="quote-title">Get a quote</h2>
-      <button type="button" class="quote-close" id="quote-close">Close</button>
+  <footer class="site-footer" id="setup">
+    <div class="container footer-inner">
+      <p><strong>EDUSYS</strong> by ES-COMMS</p>
+      <button class="text-button" type="button" data-quote-open aria-haspopup="dialog">Get a quote <span aria-hidden="true">↗</span></button>
     </div>
-    <p class="quote-description" id="quote-description">Share your school details and we’ll follow up by email.</p>
-    <form class="quote-form" id="quote-form" method="post" action="https://formsubmit.co/ajax/6d047557b0bff687b36a55ed76fe6c99">
-      <input type="hidden" name="_subject" value="New EDUSYS quote request">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-      <div class="quote-fields">
-        <label>School name<input name="School" autocomplete="organization" maxlength="160" required autofocus></label>
-        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-        <label><span>Number of students <span class="quote-optional">(optional)</span></span><input type="number" name="Students" min="1" step="1" inputmode="numeric"></label>
-      </div>
-      <label><span>What does your school need? <span class="quote-optional">(optional)</span></span><textarea name="message" rows="3" maxlength="1500"></textarea></label>
-      <button type="submit" class="button paper-button">Send quote request</button>
-    </form>
-    <p class="quote-status" id="quote-status" role="status"></p>
-  </dialog>
-  <footer class="footer"><div class="wrap"><a class="brand" href="#home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span><b>EDUSYS</b><small>by ES-COMMS</small></span></a><p>School management and classroom learning</p></div></footer>
-  <script>
-    const quoteDialog = document.querySelector('#quote-dialog');
-    const quoteForm = document.querySelector('#quote-form');
-    const quoteStatus = document.querySelector('#quote-status');
-    const quoteSubmit = quoteForm.querySelector('button[type="submit"]');
-
-    document.querySelectorAll('[data-quote-open]').forEach(button => {
-      button.addEventListener('click', () => quoteDialog.showModal());
-    });
-    document.querySelector('#quote-close').addEventListener('click', () => quoteDialog.close());
-    quoteDialog.addEventListener('close', () => {
-      if (!quoteSubmit.disabled) {
-        quoteStatus.textContent = '';
-      }
-    });
-
-    quoteForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (quoteSubmit.disabled) return;
-
-      quoteSubmit.disabled = true;
-      quoteStatus.removeAttribute('data-error');
-      quoteStatus.textContent = 'Sending your request…';
-
-      try {
-        const response = await fetch(quoteForm.action, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(quoteForm),
-          signal: AbortSignal.timeout(20000),
-        });
-        const result = await response.json();
-        if (!response.ok || String(result.success) !== 'true') {
-          throw new Error('Quote request failed');
-        }
-        quoteForm.reset();
-        quoteStatus.textContent = 'Thanks. Your quote request was sent.';
-      } catch {
-        quoteStatus.setAttribute('data-error', '');
-        quoteStatus.textContent = 'We couldn’t send your request. Your details are still here, so you can try again.';
-      } finally {
-        quoteSubmit.disabled = false;
-      }
-    });
-  </script>
+  </footer>
 </body>
 </html>
