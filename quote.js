@@ -19,38 +19,64 @@ document.body.insertAdjacentHTML('beforeend', `
       <label><span>What does your school need? <span class="quote-optional">(optional)</span></span><textarea name="message" rows="3" maxlength="1500"></textarea></label>
       <button type="submit" class="button">Send quote request</button>
     </form>
-    <p class="quote-status" id="quote-status" role="status"></p>
   </dialog>
+  <div class="quote-notice" id="quote-notice">
+    <p class="quote-status" id="quote-status" role="status"></p>
+    <div class="quote-notice-actions" id="quote-notice-actions" hidden>
+      <button type="button" class="text-button" id="quote-retry" hidden>Try again</button>
+      <button type="button" class="quote-close" id="quote-dismiss">Dismiss</button>
+    </div>
+  </div>
 `);
 
 const quoteDialog = document.querySelector('#quote-dialog');
 const quoteForm = document.querySelector('#quote-form');
+const quoteNotice = document.querySelector('#quote-notice');
 const quoteStatus = document.querySelector('#quote-status');
+const quoteNoticeActions = document.querySelector('#quote-notice-actions');
+const quoteRetry = document.querySelector('#quote-retry');
 const quoteSubmit = quoteForm.querySelector('button[type="submit"]');
 
+function hideQuoteNotice() {
+  quoteNotice.removeAttribute('data-state');
+  quoteStatus.textContent = '';
+  quoteNoticeActions.hidden = true;
+}
+
+function showQuoteNotice(state, message) {
+  quoteNotice.dataset.state = state;
+  quoteNoticeActions.hidden = state === 'sending';
+  quoteRetry.hidden = state !== 'error';
+  quoteStatus.textContent = message;
+}
+
+function openQuote() {
+  if (quoteSubmit.disabled) return;
+  quoteDialog.showModal();
+  hideQuoteNotice();
+}
+
 document.querySelectorAll('[data-quote-open]').forEach(button => {
-  button.addEventListener('click', () => quoteDialog.showModal());
+  button.addEventListener('click', openQuote);
 });
+quoteRetry.addEventListener('click', openQuote);
 document.querySelector('#quote-close').addEventListener('click', () => quoteDialog.close());
-quoteDialog.addEventListener('close', () => {
-  if (!quoteSubmit.disabled) {
-    quoteStatus.textContent = '';
-  }
-});
+document.querySelector('#quote-dismiss').addEventListener('click', hideQuoteNotice);
 
 quoteForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (quoteSubmit.disabled) return;
 
+  const payload = new FormData(quoteForm);
   quoteSubmit.disabled = true;
-  quoteStatus.removeAttribute('data-error');
-  quoteStatus.textContent = 'Sending your request…';
+  quoteDialog.close();
+  showQuoteNotice('sending', 'Sending your quote request…');
 
   try {
     const response = await fetch(quoteForm.action, {
       method: 'POST',
       headers: { Accept: 'application/json' },
-      body: new FormData(quoteForm),
+      body: payload,
       signal: AbortSignal.timeout(20000),
     });
     const result = await response.json();
@@ -58,10 +84,9 @@ quoteForm.addEventListener('submit', async event => {
       throw new Error('Quote request failed');
     }
     quoteForm.reset();
-    quoteStatus.textContent = 'Thanks. Your quote request was sent.';
+    showQuoteNotice('sent', 'Thanks. Your quote request was sent.');
   } catch {
-    quoteStatus.setAttribute('data-error', '');
-    quoteStatus.textContent = 'We couldn’t send your request. Your details are still here, so you can try again.';
+    showQuoteNotice('error', 'We couldn’t send your request. Your details are still here.');
   } finally {
     quoteSubmit.disabled = false;
   }
